@@ -1,0 +1,20 @@
+node_modules
+.next
+out
+
+# All local env files — NEVER commit secrets
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+!.env.example
+
+*.log
+.DS_Store
+
+# Security report
+SECURITY_REPORT.md
+
+# Analytics event store (ephemeral local data, not for version control)
+data/analytics-events.json

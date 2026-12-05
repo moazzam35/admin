@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Review {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String?
+  role          String?
+  company       String?
+  message       String
+  rating        Int      // 1..5
+  verified      Boolean  @default(false) // admin verification; new reviews start pending
+  createdAt     DateTime @default(now())
+  visitorId     String  @unique
+
+  @@index([createdAt(sort: Desc)])
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  title     String
+  year      String
+  role      String
+  desc      String
+  tags      String[] @default([])
+  demo      String?
+  code      String?
+  num       String?
+  color     String?
+  image     String?
+  published Boolean  @default(true) // visibility on the public portfolio
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder(sort: Asc)])
+}
